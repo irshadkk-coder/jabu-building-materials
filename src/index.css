@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jabu-navy: #0F234A;
+  --color-jabu-navy-deep: #091733;
+  --color-jabu-navy-soft: #1B3466;
+  --color-jabu-sand: #E3C598;
+  --color-jabu-sand-dark: #C9A66E;
+  --color-jabu-light: #F7F8FA;
+  --color-jabu-ink: #202A38;
+  --color-jabu-muted: #526074;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-jabu-ink);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-jabu-navy);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes hero-text-shimmer {
+  0% {
+    background-position: 100% 50%, 0 0;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  58% {
+    background-position: 0% 50%, 0 0;
+  }
+  100% {
+    background-position: 0% 50%, 0 0;
+  }
+}
+
+.hero-shimmer-text {
+  color: #F3EFE8;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 0%,
+      transparent 39%,
+      rgba(209, 168, 106, 0.72) 44%,
+      rgba(227, 197, 152, 0.96) 48%,
+      rgba(255, 250, 238, 1) 50.5%,
+      rgba(227, 197, 152, 0.94) 53.5%,
+      rgba(209, 168, 106, 0.65) 57%,
+      transparent 61%,
+      transparent 100%
+    ),
+    linear-gradient(#F3EFE8, #F3EFE8);
+  background-size: 290% 100%, 100% 100%;
+  background-position: 100% 50%, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-text-shimmer 4.8s linear 0.35s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-shimmer-text {
+    animation: none;
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: #F3EFE8;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "JABU Building Materials Trading",
+  "description": "JABU Building Materials Trading offers a wide range of building materials in the UAE, including pipes, electrical materials, gypsum products, paints, bathroom fittings and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
